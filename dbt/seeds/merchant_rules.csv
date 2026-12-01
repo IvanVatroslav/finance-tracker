@@ -1,0 +1,66 @@
+rule_id,pattern,merchant_key,category_id,priority,display_name,group_as_merchant
+r001,^KONZUM,konzum,groceries,100,Konzum,true
+r002,^LIDL,lidl,groceries,100,Lidl,true
+r003,^KAUFLAND,kaufland,groceries,100,Kaufland,true
+r004,^SPAR\b|^INTERSPAR,spar,groceries,100,Spar,true
+r005,^PLODINE,plodine,groceries,100,Plodine,true
+r006,^INA\b|\bINA (BP|BS|POSTAJA)\b,ina,fuel,100,INA,true
+r007,^PETROL\b,petrol,fuel,100,Petrol,true
+r008,^HEP\b|\bHEP ELEKTRA|\bHEP OPSKRBA,hep,housing_utilities,100,HEP,true
+r009,VODOVOD|VODOOPSKRB,vodovod,housing_utilities,100,Vodovod,true
+r010,^A1\b|\bA1 HRVATSKA,a1,housing_utilities,100,A1,true
+r011,^HT\b|HRVATSKI TELEKOM,ht,housing_utilities,100,Hrvatski Telekom,true
+r012,^TELEMACH,telemach,housing_utilities,100,Telemach,true
+r013,NETFLIX,netflix,subscriptions,100,Netflix,true
+r014,SPOTIFY,spotify,subscriptions,100,Spotify,true
+r015,^BOLT\b|^BOLT\.EU|^POS BOLT\b,bolt,transport,100,Bolt,true
+r016,^UBER\b|^UBER \*|UBER\.COM,uber,transport,100,Uber,true
+r017,^ZET\b,zet,transport,100,ZET,true
+r018,^HAC\b|AUTOCESTA,hac,transport,100,HAC,true
+r019,LJEKARNA,ljekarna,health,100,Ljekarna,false
+r020,ISPLATA GOTOVINE|BANKOMAT|^PBZ ATM\b|^ATM\b,atm,cash,95,Bankomat,true
+r021,NAKNADA|PROVIZIJA,bank_fee,fees,90,Naknada banke,true
+r023,^TRADING ?212\b|\bT212\b,trading212,investments,100,Trading 212,true
+r024,^GLOVO\b|^GLOVOAPP\b,glovo,delivery,100,Glovo,true
+r025,^WOLT\b,wolt,delivery,100,Wolt,true
+r026,^BOLT FOOD\b,bolt_food,delivery,100,Bolt Food,true
+r027,\bPITE\b|\bPITA\b|\bPEKAR(A|NA|NICA)\b|\bMLINAR\b|\bBURGER\b|\bPIZZ|\bRESTORAN\b|\bRESTAURANT\b|\bBISTRO\b|\bCAFFE\b|\bCAFE\b|\bKAVANA\b|\bKONOBA\b|MCDONALD|\bKFC\b,dining_generic,dining,60,,false
+r028,ANTHROPIC|CLAUDE\.AI,anthropic,subscriptions,100,Anthropic (Claude),true
+r029,GOOGLE\*GOOGLE ONE|GOOGLE ONE|GOOGLE\*YOUTUBE|YOUTUBE ?PREMIUM,google,subscriptions,100,Google,true
+r030,^APPLE\.COM|^APPLE COM BILL|ICLOUD,apple,subscriptions,100,Apple,true
+r031,OPENAI|CHATGPT,openai,subscriptions,100,OpenAI,true
+r032,GYMBEAM|MYPROTEIN|DECATHLON|INTERSPORT|HERVIS,sport_shopping,shopping,100,,false
+r033,GYMS4YOU|\bFITNESS\b|\bTERETANA\b|\bGYM\b,gym,health,100,,false
+r034,POLIKLINIKA|ORDINACIJA|\bDENTAL|STOMATOLO|\bBOLNICA\b|\bKLINIKA\b|DOM ZDRAVLJA,medical,health,100,,false
+r035,ČLANARINA (ZA )?ON-LINE BANKARSTVO|CLANARINA (ZA )?ON-LINE BANKARSTVO|PBZ DIGITALNO BANKARSTVO,pbz_digital_fee,fees,100,PBZ digitalno bankarstvo,true
+r036,^KEKS PAY\b,keks_pay,people,50,Keks Pay (nadoplata),true
+r037,^TISAK\b|^CRODUX\b|^MOL\b|\bMOL HRVATSKA|^LUKOIL\b,fuel_kiosk,fuel,90,,false
+r038,DM-DROGERIE|^DM\b|^DMK\d|^DMP\d|^MULLER|^MÜLLER|^BIPA\b,drugstore,shopping,100,,false
+r039,^TOMMY\b|^STUDENAC\b|^NTL\b|^METRO\b|^EUROSPIN\b,groceries2,groceries,100,,false
+r040,HŽPP|HZPP|\bARRIVA\b|FLIXBUS|CROATIA AIRLINES|RYANAIR|\bWIZZ|BOOKING\.COM|AIRBNB,travel,travel,100,,false
+r041,GRADSKA PLINARA|\bPLIN\b|VODOOPSKRBA|ČISTOĆA|CISTOCA|PRIČUVA|PRICUVA,utilities,housing_utilities,100,,false
+r042,\bPLAĆA\b|\bPLACA\b|\bPLAĆE\b|\bSALARY\b,salary,income,100,,false
+r043,AMAZON|\bAMZN\b,amazon,shopping,100,Amazon,true
+r044,ZAGREBPARKING|ZGPARKING|\bPARKING\b|PARKIRALI,parking,transport,100,Parking,true
+r045,HRVATSKI ZAVOD ZA ZDRAVSTVENO|\bHZZO\b,hzzo,health,100,HZZO dopunsko osiguranje,true
+r046,JETBRAINS|GITHUB|MEDIUM CORPORATION|\bADOBE\b|\bUDEMY\b|ETSY\*MONTHLY|PLURALSIGHT|COURSERA|\bNOTION\b|DROPBOX|MICROSOFT\*|\bMSFT\b|PATREON|SUBSTACK|DISNEY|HBO ?MAX|\bCANVA\b|\bFIGMA\b,software_subscriptions,subscriptions,100,,false
+r047,STEAMGAMES|\bSTEAM\b|XSOLLA|GAMERSHOP|PLAYSTATION|NINTENDO|EPICGAMES|EPIC GAMES|GOG\.COM|BLIZZARD|\bTWITCH\b|\bRIOT\b,games,entertainment,100,,false
+r048,SYNLAB|SYNEVO|VETERINA|VETAMBULANTA|ORDENT|ZDRAVIZUBI|PRIVPRAKSAFIZ|FARMACIA|FIZIOTERAP|LABORATORIJ|\bOPTIKA\b|\bOPTIC|\bIHERB\b|OSTROVIT,health_generic,health,100,,false
+r049,\bIKEA\b|\bJYSK\b|LESNINA|\bPEVEX\b|VITAPUR|EMMEZETA|BAUHAUS|HARVEY NORMAN|\bLINKS\d?\b|SANCTA DOMENICA|CHIPOTEKA|\bINSTAR\b|HGSPOT|\bELIPSO\b|PET CENTAR|PETCENTAR|ZOO ?HOBBY|MANTASLEEP,home_shopping,shopping,100,,false
+r050,^ZARA\b|C & A|\bC&A\b|DEICHMANN|BESTSECRET|EYERIM|^HMDOO|^H&M\b|^H & M\b|NEW YORKER|ABOUT YOU|ZALANDO|\bCCC\b|\bRESERVED\b|SINSAY|BERSHKA|PULL&BEAR|STRADIVARIUS|\bMANGO\b|TAKKO|\bKIK\b|PEPCO,clothing,shopping,100,,false
+r051,GOOD FOOD|\bFOOD\b|FOODOUTLET|KEBAB|BURGERHAUS|PEČENJARN|PECENJARN|STREET ?FOOD|\bTORTE\b|SLASTIČARN|SLASTICARN|\bLUNCH\b|\bPUB\b|\bBAR\b|\bKLUB\b|\bCLUB\b|\bGRILL\b|\bSUSHI\b|PIVNICA|GOSTION|TAVERNA|TRATTORIA|SUBWAY|VENDING|\bKAVA\b|COFFEE,dining_generic2,dining,60,,false
+r052,^TIFON,tifon,fuel,100,Tifon,true
+r053,EUROHERC|CROATIA OSIGURANJE|ALLIANZ|GENERALI|\bUNIQA\b|WIENER|OSIGURANJE|TRIGLAV|GRAWE|MERKUR OSIG,insurance,fees,100,,false
+r054,EVINJETA|\bDARS\b|ASFINAG|VIGNETTE|VINJETA|MTICKET|\bTAXI\b|CAMMEO|\bBLABLACAR\b|TRAINLINE|OMIO,transport_tickets,transport,100,,false
+r055,^PRIVREDNA BANKA ZAGREB,pbz_fee,fees,100,PBZ naknada,true
+r056,^PRIPIS KAMATE,interest,income,100,Kamate,true
+r057,^POREZ NA DOHODAK,tax_office,income,100,Porezna uprava,true
+r058,^KEKS\*,keks_person,people,50,Keks Pay (osobe),true
+r059,TVORNICA ZDRAVE HRANE|\bVRUTAK\b|\bSUPERMARKET\b|\bMARKET\b|BIO ?& ?BIO|\bPEKARA\b|\bTRŽNICA\b|\bTRZNICA\b|NATURA ?SHOP,groceries_generic,groceries,60,,false
+r060,LISINSKI|\bKINO\b|CINESTAR|\bCINEMA\b|KAZALIŠTE|KAZALISTE|\bTEATAR\b|KONCERT|\bENTRIO\b|EVENTIM|ULAZNICE|\bHNK\b|\bMUZEJ\b|GALERIJA|AQUARIUS RECORDS|\bDALLAS\b,events,entertainment,100,,false
+r062,^ERSTE&STEIERM|^ERSTE ?& ?STEIERM,keks_person,people,50,Keks Pay (osobe),true
+r063,^EUROZAGREB,eurozagreb,fees,100,Eurozagreb (tehnički pregled),true
+r064,^NAPLATA NAKNADE ZA VO(Đ|DJ)ENJE RA(Č|C)UNA,pbz_account_fee,fees,110,PBZ vođenje računa,true
+r065,^(TO|FROM) INVESTMENT ACCOUNT$,revolut_invest,investments,100,Revolut ulaganja,true
+r066,^TOP-UP BY ,revolut_topup,transfers,100,Revolut nadoplata,true
+r067,^REVOLUT\*\*,revolut_card_topup,transfers,100,Revolut nadoplata (kartica),true

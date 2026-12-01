@@ -1,0 +1,33 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: eb_transactions
+        description: Enable Banking payloads (payload) plus the adapter's contract row (normalized), append only.
+        loaded_at_field: ingested_at
+        config:
+          freshness:
+            # a quiet bank week lands no rows (ingest dedups by entry_reference), so this only warns
+            warn_after: {count: 3, period: day}
+            error_after: {count: 10, period: day}
+      - name: csv_transactions
+      - name: eb_balances
+      - name: manual_transactions
+  - name: core
+    schema: core
+    description: Tables written by jobs and the app, read by dbt. Seeds (categories, merchant_rules) are refs, not sources.
+    tables:
+      - name: accounts
+        description: One row per bank account; ingest stamps last_synced_at on every run, so this is the "did ingest land" signal.
+        loaded_at_field: last_synced_at
+        config:
+          freshness:
+            warn_after: {count: 24, period: hour}
+            error_after: {count: 25, period: hour}
+      - name: merchants
+      - name: category_overrides
+      - name: settlement_links
+      - name: one_off_marks
+      - name: users
+      - name: user_categories

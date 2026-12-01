@@ -1,0 +1,42 @@
+# On demand: the checks that fail when the world moves, not the code (advisory databases
+# for Python and npm dependencies, CVEs in the jobs image). Out of ci.yml so a push is never red for
+# an advisory published since the last one (owner, 2026-10-18).
+name: audit
+on:
+  workflow_dispatch:
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --group dev --extra dbt
+      - run: uv run --with pip-audit pip-audit --strict
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm audit --audit-level=high
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: build the jobs image
+        run: docker build -t finance-tracker-jobs:ci .
+      - name: scan it (fails on HIGH/CRITICAL with a fix)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: finance-tracker-jobs:ci
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+          format: table

@@ -1,0 +1,9 @@
+# gcloud builds submit --config cloudbuild.app.yaml --region europe-west3 .
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ['build', '-f', 'Dockerfile.app', '-t', '${_IMAGE}', '.']
+images: ['${_IMAGE}']
+substitutions:
+  _IMAGE: europe-west3-docker.pkg.dev/your-project-id/finance-tracker/app:latest
+options:
+  logging: CLOUD_LOGGING_ONLY

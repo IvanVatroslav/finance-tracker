@@ -1,0 +1,119 @@
+/* GENERATED from presets.json by scripts/gen-tokens.mjs. Do not edit; edit presets.json. */
+:root {
+	color-scheme: light;
+	--page: #f6fbfd;
+	--surface: #ffffff;
+	--surface-2: #e6f2f8;
+	--ink: #0e2433;
+	--ink-2: #3f5d6e;
+	--muted: #6e8898;
+	--hair: #d5e7ef;
+	--axis: #b4d2e1;
+	--accent: #0f7fae;
+	--accent-ink: #ffffff;
+	--accent-soft: #dbeff8;
+	--logo-tile: #ffffff;
+	--bar: #1e8fbf;
+	--bar-2: #b4d2e1;
+	--pos: #1f7a4a;
+	--neg: #b23a3a;
+	--backdrop: rgba(14, 36, 51, 0.35);
+	--series-1: #2a78d6;
+	--series-2: #eb6834;
+	--series-3: #1baf7a;
+	--series-4: #eda100;
+	--series-5: #e87ba4;
+	--series-6: #008300;
+	--series-7: #4a3aa7;
+	--series-8: #e34948;
+	--series-other: #c3c2b7;
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme]) {
+		color-scheme: dark;
+		--page: #0f2231;
+		--surface: #16303f;
+		--surface-2: #1d3c4e;
+		--ink: #eaf4f8;
+		--ink-2: #b7cdd8;
+		--muted: #93b0bf;
+		--hair: #2b5268;
+		--axis: #3d6d8a;
+		--accent: #4cc3ec;
+		--accent-ink: #06202c;
+		--accent-soft: #164257;
+		--logo-tile: #eaf4f8;
+		--bar: #4cc3ec;
+		--bar-2: #3f7796;
+		--pos: #66cf90;
+		--neg: #f07979;
+		--backdrop: rgba(0, 0, 0, 0.5);
+		--series-1: #3987e5;
+		--series-2: #d95926;
+		--series-3: #199e70;
+		--series-4: #c98500;
+		--series-5: #d55181;
+		--series-6: #008300;
+		--series-7: #9085e9;
+		--series-8: #e66767;
+		--series-other: #6b7a86;
+	}
+}
+:root[data-theme='ocean-light'] {
+	color-scheme: light;
+	--page: #f6fbfd;
+	--surface: #ffffff;
+	--surface-2: #e6f2f8;
+	--ink: #0e2433;
+	--ink-2: #3f5d6e;
+	--muted: #6e8898;
+	--hair: #d5e7ef;
+	--axis: #b4d2e1;
+	--accent: #0f7fae;
+	--accent-ink: #ffffff;
+	--accent-soft: #dbeff8;
+	--logo-tile: #ffffff;
+	--bar: #1e8fbf;
+	--bar-2: #b4d2e1;
+	--pos: #1f7a4a;
+	--neg: #b23a3a;
+	--backdrop: rgba(14, 36, 51, 0.35);
+	--series-1: #2a78d6;
+	--series-2: #eb6834;
+	--series-3: #1baf7a;
+	--series-4: #eda100;
+	--series-5: #e87ba4;
+	--series-6: #008300;
+	--series-7: #4a3aa7;
+	--series-8: #e34948;
+	--series-other: #c3c2b7;
+}
+:root[data-theme='ocean-dark'] {
+	color-scheme: dark;
+	--page: #0f2231;
+	--surface: #16303f;
+	--surface-2: #1d3c4e;
+	--ink: #eaf4f8;
+	--ink-2: #b7cdd8;
+	--muted: #93b0bf;
+	--hair: #2b5268;
+	--axis: #3d6d8a;
+	--accent: #4cc3ec;
+	--accent-ink: #06202c;
+	--accent-soft: #164257;
+	--logo-tile: #eaf4f8;
+	--bar: #4cc3ec;
+	--bar-2: #3f7796;
+	--pos: #66cf90;
+	--neg: #f07979;
+	--backdrop: rgba(0, 0, 0, 0.5);
+	--series-1: #3987e5;
+	--series-2: #d95926;
+	--series-3: #199e70;
+	--series-4: #c98500;
+	--series-5: #d55181;
+	--series-6: #008300;
+	--series-7: #9085e9;
+	--series-8: #e66767;
+	--series-other: #6b7a86;
+}

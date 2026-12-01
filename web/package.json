@@ -1,0 +1,29 @@
+{
+	"name": "financier-web",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"predev": "node scripts/gen-tokens.mjs",
+		"dev": "vite dev",
+		"tokens": "node scripts/gen-tokens.mjs",
+		"lint:colours": "node scripts/lint-colours.mjs",
+		"prebuild": "node scripts/gen-tokens.mjs && node scripts/lint-colours.mjs",
+		"build": "vite build",
+		"preview": "vite preview",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"test:e2e": "playwright test",
+		"test:bdd": "bddgen -c playwright.bdd.config.ts && playwright test -c playwright.bdd.config.ts"
+	},
+	"devDependencies": {
+		"@playwright/test": "^1.63.0",
+		"@sveltejs/adapter-static": "^3.0.8",
+		"@sveltejs/kit": "^2.20.0",
+		"@sveltejs/vite-plugin-svelte": "^5.0.0",
+		"playwright-bdd": "^9.2.1",
+		"svelte": "^5.20.0",
+		"svelte-check": "^4.1.0",
+		"typescript": "^5.7.0",
+		"vite": "^6.2.0"
+	}
+}

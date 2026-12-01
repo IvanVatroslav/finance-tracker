@@ -1,0 +1,20 @@
+version: 2
+models:
+  - name: transactions
+    columns:
+      - name: transaction_id
+        tests: [unique, not_null]
+      - name: user_id
+        tests: [not_null]
+      - name: currency
+        tests: [not_null]
+      - name: booking_date
+        tests: [not_null]
+      - name: amount
+        tests: [not_null]
+      - name: direction
+        tests:
+          - accepted_values: {values: [debit, credit]}
+      - name: status
+        tests:
+          - accepted_values: {values: [booked, pending, superseded]}

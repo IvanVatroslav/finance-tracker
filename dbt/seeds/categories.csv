@@ -1,0 +1,20 @@
+category_id,parent_id,name,is_transfer,is_income
+groceries,,Namirnice,false,false
+dining,,Restorani i kafići,false,false
+delivery,,Dostava,false,false
+transport,,Prijevoz,false,false
+fuel,,Gorivo,false,false
+housing_utilities,,Stanovanje i režije,false,false
+subscriptions,,Pretplate,false,false
+health,,Zdravlje,false,false
+shopping,,Kupovina,false,false
+entertainment,,Zabava,false,false
+travel,,Putovanja,false,false
+cash,,Bankomat,false,false
+fees,,Naknade,false,false
+repairs,,Popravci,false,false
+transfers,,Prijenosi,true,false
+investments,,Ulaganja,true,false
+income,,Prihodi,false,true
+people,,Osobe,false,false
+other,,Ostalo,false,false

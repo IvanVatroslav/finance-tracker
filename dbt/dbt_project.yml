@@ -1,0 +1,26 @@
+name: finance_tracker
+version: "0.1.0"
+profile: finance_tracker
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: target
+clean-targets: [target, dbt_packages]
+
+models:
+  finance_tracker:
+    staging:
+      +schema: staging
+      +materialized: incremental
+    marts:
+      +schema: marts
+      +materialized: table
+
+seeds:
+  finance_tracker:
+    +schema: core
+    categories:
+      +column_types: {category_id: string, parent_id: string, name: string, is_transfer: boolean, is_income: boolean}
+    merchant_rules:
+      +column_types: {rule_id: string, pattern: string, merchant_key: string, category_id: string, priority: int64, display_name: string, group_as_merchant: boolean}

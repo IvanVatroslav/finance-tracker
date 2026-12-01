@@ -1,0 +1,9 @@
+version: 2
+models:
+  - name: categories_all
+    description: The seeded taxonomy plus every user's own categories; what the marts join to.
+    columns:
+      - name: category_id
+        tests: [unique, not_null]
+      - name: name
+        tests: [not_null]

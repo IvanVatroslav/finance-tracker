@@ -1,0 +1,102 @@
+version: 2
+models:
+  - name: transactions_enriched
+    description: staging + merchant + final category. category_source says who decided (override, internal, rule, llm, manual, none).
+    columns:
+      - name: transaction_id
+        tests: [unique, not_null]
+      - name: category_id
+        tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('categories_all'), field: category_id}
+      - name: category_source
+        tests:
+          - accepted_values: {values: [override, internal, rule, person, llm, manual, settlement, none]}
+      - name: suggested_category_id
+        description: LLM answer under the 0.6 confidence floor; shown in the app as a suggestion.
+        tests:
+          - relationships:
+              arguments: {to: ref('categories_all'), field: category_id}
+  - name: monthly_summary
+    columns:
+      - name: user_id
+        tests: [not_null]
+      - name: month
+        tests: [not_null]
+      - name: outflow
+        tests: [not_null]
+      - name: income
+        tests: [not_null]
+    tests:
+      - dbt_utils_free_unique_combination:
+          combination: [user_id, month]
+  - name: monthly_category
+    columns:
+      - name: user_id
+        tests: [not_null]
+      - name: month
+        tests: [not_null]
+      - name: category_id
+        tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('categories_all'), field: category_id}
+      - name: total
+        tests: [not_null]
+    tests:
+      - dbt_utils_free_unique_combination:
+          combination: [user_id, month, category_id]
+  - name: monthly_merchant
+    columns:
+      - name: user_id
+        tests: [not_null]
+      - name: month
+        tests: [not_null]
+      - name: merchant_key
+        tests: [not_null]
+      - name: rank_in_month
+        tests: [positive]
+    tests:
+      - dbt_utils_free_unique_combination:
+          combination: [user_id, month, merchant_key]
+  - name: recurring
+    columns:
+      - name: user_id
+        tests: [not_null]
+      - name: merchant_key
+        tests: [not_null]
+      - name: expected_amount
+        tests: [positive]
+      - name: months_present
+        tests: [positive]
+    tests:
+      - dbt_utils_free_unique_combination:
+          combination: [user_id, merchant_key]
+  - name: anomalies
+    columns:
+      - name: user_id
+        tests: [not_null]
+      - name: month
+        tests: [not_null]
+      - name: kind
+        tests:
+          - accepted_values: {values: [transaction, category]}
+      - name: amount
+        tests: [not_null]
+      - name: category_id
+        tests:
+          - relationships:
+              arguments: {to: ref('categories_all'), field: category_id}
+  - name: balance_history
+    description: Bank balance at each month end, walked back from the latest balance with the booked bank rows.
+    columns:
+      - name: user_id
+        tests: [not_null]
+      - name: month
+        tests: [not_null]
+      - name: balance_end
+        tests: [not_null]
+    tests:
+      - dbt_utils_free_unique_combination:
+          combination: [user_id, month]

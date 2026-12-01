@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "app",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "scripts\\dev_app.cmd"],
+      "port": 8000
+    },
+    {
+      "name": "app-dev",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "scripts\\dev_app_bdd.cmd"],
+      "port": 8001
+    }
+  ]
+}

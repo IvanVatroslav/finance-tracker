@@ -1,0 +1,49 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# secrets and local config: never commit
+.env
+*.pem
+*.key
+secrets/
+dbt/profiles.yml
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+
+# terraform
+infra/terraform/.terraform/
+infra/terraform/*.tfstate
+infra/terraform/*.tfstate.*
+infra/terraform/*.tfvars
+!infra/terraform/example.tfvars
+
+# local data
+data/
+*.csv
+!dbt/seeds/*.csv
+infra/terraform/*.tfplan
+web/node_modules/
+web/build/
+web/.svelte-kit/
+
+# playwright
+web/test-results/
+web/playwright-report/
+test-results/
+playwright-report/
+# playwright-bdd generates specs from web/features
+web/.features-gen/
+
+# local code graph (good-vibes code-graph skill)
+graphify-out/
+.claude/settings.local.json

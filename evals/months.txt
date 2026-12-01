@@ -1,0 +1,4 @@
+# months the recap eval runs on (YYYY-MM), one per line; real data, real prompt, no writes
+2026-06
+2026-07
+2026-08

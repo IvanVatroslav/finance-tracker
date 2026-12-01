@@ -1,0 +1,44 @@
+# Started by hand (no run per push or PR): Python lint + tests, dbt project parse, the jobs image builds, web build +
+# svelte-check. Only the code is judged here; the dependency audits and the image scan, which fail
+# when an advisory appears, are in audit.yml.
+name: ci
+on:
+  workflow_dispatch:
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --group dev --extra dbt
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest -q
+      - name: dbt parse (no warehouse)
+        run: |
+          cp dbt/profiles.example.yml dbt/profiles.yml
+          uv run dbt parse --project-dir dbt --profiles-dir dbt --target prod
+        env:
+          GCP_PROJECT: ci-parse-only
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: build the jobs image
+        run: docker build -t finance-tracker-jobs:ci .
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: svelte-check (types and a11y, warnings fail too)
+        run: npm run check -- --fail-on-warnings

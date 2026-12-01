@@ -1,0 +1,128 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash good-vibes/hooks/secret-read-guard.sh"
+          },
+          {
+            "type": "command",
+            "command": "python3 good-vibes/hooks/doc-read-redirect.py --claude-hook"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash good-vibes/hooks/git-history-guard.sh"
+          },
+          {
+            "type": "command",
+            "command": "bash good-vibes/hooks/dangerous-command-guard.sh"
+          },
+          {
+            "type": "command",
+            "command": "bash good-vibes/hooks/outward-action-guard.sh"
+          },
+          {
+            "type": "command",
+            "command": "bash good-vibes/hooks/secret-read-guard.sh"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 good-vibes/hooks/skill-log.py"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 good-vibes/hooks/stylecheck.py --claude-hook"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash good-vibes/hooks/commit-or-explain.sh"
+          },
+          {
+            "type": "command",
+            "command": "python3 good-vibes/hooks/metacheck.py --stop-hook"
+          },
+          {
+            "type": "command",
+            "command": "bash good-vibes/hooks/canary-check.sh"
+          },
+          {
+            "type": "command",
+            "command": "bash good-vibes/hooks/dup-check-spawn.sh"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash good-vibes/hooks/precompact-snapshot.sh"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash good-vibes/hooks/canary-recover.sh"
+          },
+          {
+            "type": "command",
+            "command": "bash good-vibes/hooks/session-rehydrate.sh"
+          },
+          {
+            "type": "command",
+            "command": "python3 good-vibes/hooks/metacheck.py --session-start"
+          },
+          {
+            "type": "command",
+            "command": "bash good-vibes/hooks/verify-enforcement.sh"
+          },
+          {
+            "type": "command",
+            "command": "bash good-vibes/hooks/dup-check-surface.sh"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash good-vibes/hooks/dup-check-surface.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
